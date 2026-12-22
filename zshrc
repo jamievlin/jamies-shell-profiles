@@ -16,6 +16,7 @@ autoload -Uz bashcompinit
 bashcompinit
 unsetopt autocd
 
+test -f $HOME/.aliases && source $HOME/.aliases
 test -f $HOME/.zshrc_settings && source $HOME/.zshrc_settings
 test -f $HOME/.addr_settings && source $HOME/.addr_settings
 
