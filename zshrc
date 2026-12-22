@@ -125,7 +125,6 @@ bindkey '5~' kill-word
 alias fpoweroff='systemctl poweroff -i'
 alias freboot='systemctl reboot -i'
 
-test -d $HOME/Dropbox && export DROPBOX=$HOME/Dropbox
 # opam configuration
 test -r $HOME/.opam/opam-init/init.zsh && . $HOME/.opam/opam-init/init.zsh > /dev/null 2> /dev/null || true
 
@@ -137,17 +136,11 @@ fi
 # nvm
 if [ -s "$NVM_DIR/nvm.sh" ]; then
     alias nvm-set-current-bin-use="NVM_SYMLINK_CURRENT=true nvm use"
-	\. "$NVM_DIR/nvm.sh"
 fi
 
 # pyenv
 if [ -d "$PYENV_ROOT" ]; then
 	eval "$(pyenv init -)"
-fi
-
-# git subrepo
-if [ -d "$GIT_SUBREPO_DIST_INSTALL" ]; then
-    source "$GIT_SUBREPO_DIST_INSTALL/.rc"
 fi
 
 # uv

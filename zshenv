@@ -3,6 +3,8 @@ test -f $HOME/.envvars && source $HOME/.envvars
 
 export PATH=$HOME/bin:$PATH:$HOME/.local/bin
 
+test -d $HOME/Dropbox && export DROPBOX=$HOME/Dropbox
+
 # dotnet tools
 if [ -d "$LOCAL_DOTNET_TOOLS" ]; then
 	export PATH="$PATH:$LOCAL_DOTNET_TOOLS"
