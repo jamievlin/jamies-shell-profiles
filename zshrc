@@ -116,8 +116,6 @@ alias gbr='git rev-parse --abbrev-ref --symbolic-full-name @{u} 2>/dev/null'
 alias ll='ls -l'
 alias llh='ls -lh'
 
-export PATH=$HOME/bin:$PATH:$HOME/.local/bin
-
 bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
 bindkey '^H' backward-kill-word
@@ -133,7 +131,6 @@ test -r $HOME/.opam/opam-init/init.zsh && . $HOME/.opam/opam-init/init.zsh > /de
 
 # vcpkg
 if [ -d "$VCPKG_ROOT" ]; then
-    export PATH=$PATH:$VCPKG_ROOT
     source "$VCPKG_ROOT/scripts/vcpkg_completion.zsh"
 fi
 
@@ -143,14 +140,8 @@ if [ -s "$NVM_DIR/nvm.sh" ]; then
 	\. "$NVM_DIR/nvm.sh"
 fi
 
-# dotnet tools
-if [ -d "$LOCAL_DOTNET_TOOLS" ]; then
-	export PATH="$PATH:$LOCAL_DOTNET_TOOLS"
-fi
-
 # pyenv
 if [ -d "$PYENV_ROOT" ]; then
-	export PATH="$PATH:$PYENV_ROOT/bin"
 	eval "$(pyenv init -)"
 fi
 
